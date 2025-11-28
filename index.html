@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProFlow - أدوات الإنتاجية في متصفحك</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">ProFlow</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" data-page="home" class="nav-link active">الرئيسية</a></li>
+                <li><a href="#todo" data-page="todo" class="nav-link">المهام</a></li>
+                <li><a href="#timer" data-page="timer" class="nav-link">المؤقت</a></li>
+                <li><a href="#notes" data-page="notes" class="nav-link">الملاحظات</a></li>
+                <li><a href="#habits" data-page="habits" class="nav-link">العادات</a></li>
+                <li><a href="#converter" data-page="converter" class="nav-link">المحول</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                    <span class="menu-icon">☰</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="gradient-text">كل أدواتك الإنتاجية… في مكان واحد</span><br>
+                        <span class="hero-subtitle">تحكّم بوقتك ونظّم يومك بسهولة — مباشرة من متصفحك</span>
+                    </h1>
+                    <p class="hero-description">
+                        مجموعة أدوات ذكية تعمل بالكامل على جهازك دون أي تسجيل دخول، وبدون تخزين سحابي أو قواعد بيانات.
+                        <br>خصوصيتك أولًا… وإنتاجيتك دائمًا.
+                    </p>
+                    <button class="cta-button" onclick="showPage('todo')">
+                        ابدأ استخدام الأدوات
+                        <span class="arrow">→</span>
+                    </button>
+                </div>
+                <div class="hero-visual">
+                    <div class="tool-cards">
+                        <div class="tool-card-preview">✓ To-Do List</div>
+                        <div class="tool-card-preview">⏱️ Timer</div>
+                        <div class="tool-card-preview">📝 Notes</div>
+                        <div class="tool-card-preview">📊 Habits</div>
+                        <div class="tool-card-preview">🔄 Converter</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- To-Do List Page -->
+        <section id="todo" class="page">
+            <div class="page-header">
+                <h2 class="page-title">قائمة المهام</h2>
+                <p class="page-subtitle">نظم مهامك وزد إنتاجيتك</p>
+            </div>
+            <div class="todo-container">
+                <div class="todo-input-section">
+                    <input type="text" id="todoInput" class="todo-input" placeholder="أضف مهمة جديدة..." />
+                    <button class="add-todo-btn" id="addTodoBtn">إضافة</button>
+                </div>
+                <div class="todo-filters">
+                    <button class="filter-btn active" data-filter="all">الكل</button>
+                    <button class="filter-btn" data-filter="active">نشط</button>
+                    <button class="filter-btn" data-filter="completed">مكتمل</button>
+                </div>
+                <div class="todo-list" id="todoList">
+                    <!-- Todos will be inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Pomodoro Timer Page -->
+        <section id="timer" class="page">
+            <div class="page-header">
+                <h2 class="page-title">مؤقت بومودورو</h2>
+                <p class="page-subtitle">ركز على عملك بجلسات منتظمة</p>
+            </div>
+            <div class="timer-container">
+                <div class="timer-circle-wrapper">
+                    <svg class="timer-circle" viewBox="0 0 100 100">
+                        <circle class="timer-bg" cx="50" cy="50" r="45"></circle>
+                        <circle class="timer-progress" cx="50" cy="50" r="45" id="timerProgress"></circle>
+                    </svg>
+                    <div class="timer-display">
+                        <div class="timer-time" id="timerTime">25:00</div>
+                        <div class="timer-label" id="timerLabel">جلسة عمل</div>
+                    </div>
+                </div>
+                <div class="timer-controls">
+                    <select id="timerDuration" class="timer-select">
+                        <option value="25">25 دقيقة</option>
+                        <option value="30">30 دقيقة</option>
+                        <option value="45">45 دقيقة</option>
+                        <option value="50">50 دقيقة</option>
+                    </select>
+                    <div class="timer-buttons">
+                        <button class="timer-btn" id="timerStart">▶️ بدء</button>
+                        <button class="timer-btn" id="timerPause">⏸️ إيقاف</button>
+                        <button class="timer-btn" id="timerReset">🔄 إعادة</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notes Pad Page -->
+        <section id="notes" class="page">
+            <div class="page-header">
+                <h2 class="page-title">دفتر الملاحظات</h2>
+                <p class="page-subtitle">اكتب ملاحظاتك بصيغة Markdown</p>
+            </div>
+            <div class="notes-container">
+                <div class="notes-editor-section">
+                    <textarea id="notesEditor" class="notes-editor" placeholder="اكتب ملاحظاتك هنا بصيغة Markdown...&#10;&#10;مثال:&#10;# عنوان&#10;## عنوان فرعي&#10;**نص عريض** *نص مائل*"></textarea>
+                </div>
+                <div class="notes-preview-section">
+                    <div id="notesPreview" class="notes-preview"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Habit Tracker Page -->
+        <section id="habits" class="page">
+            <div class="page-header">
+                <h2 class="page-title">متتبع العادات</h2>
+                <p class="page-subtitle">تابع عاداتك اليومية</p>
+            </div>
+            <div class="habits-container">
+                <div class="habit-input-section">
+                    <input type="text" id="habitInput" class="habit-input" placeholder="أضف عادة جديدة..." />
+                    <button class="add-habit-btn" id="addHabitBtn">إضافة</button>
+                </div>
+                <div class="habits-list" id="habitsList">
+                    <!-- Habits will be inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Unit Converter Page -->
+        <section id="converter" class="page">
+            <div class="page-header">
+                <h2 class="page-title">محول الوحدات</h2>
+                <p class="page-subtitle">حول بين الوحدات المختلفة بسهولة</p>
+            </div>
+            <div class="converter-container">
+                <div class="converter-category-tabs">
+                    <button class="category-tab active" data-category="length">الطول</button>
+                    <button class="category-tab" data-category="weight">الوزن</button>
+                    <button class="category-tab" data-category="temperature">الحرارة</button>
+                    <button class="category-tab" data-category="time">الزمن</button>
+                </div>
+                <div class="converter-content">
+                    <div class="converter-input-group">
+                        <input type="number" id="converterValue" class="converter-input" placeholder="القيمة" step="any" />
+                        <select id="converterFrom" class="converter-select"></select>
+                    </div>
+                    <div class="converter-arrow">⇄</div>
+                    <div class="converter-output-group">
+                        <input type="number" id="converterResult" class="converter-input" readonly />
+                        <select id="converterTo" class="converter-select"></select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Privacy Policy Page -->
+        <section id="privacy" class="page">
+            <div class="page-header">
+                <h2 class="page-title">سياسة الخصوصية</h2>
+                <p class="page-subtitle">آخر تحديث: 2025</p>
+            </div>
+            <div class="privacy-container">
+                <div class="privacy-content">
+                    <p class="privacy-intro">
+                        نشكرك على استخدامك لموقع <strong>ProFlow</strong>. نحن نحرص على خصوصيتك، وهذه السياسة توضح كيف نتعامل مع بياناتك أثناء استخدامك لأدوات الموقع.
+                    </p>
+
+                    <div class="privacy-section">
+                        <h3 class="privacy-section-title">جمع البيانات</h3>
+                        <p>موقع ProFlow <strong>لا يجمع أي بيانات شخصية على الإطلاق</strong>.</p>
+                        <ul class="privacy-list">
+                            <li>لا نقوم بتخزين معلوماتك في قواعد بيانات.</li>
+                            <li>لا نطلب إنشاء حساب.</li>
+                            <li>لا نحتفظ بأي من مهامك أو ملاحظاتك أو عاداتك أو أي محتوى تدخله في الأدوات.</li>
+                        </ul>
+                        <p>كل ما تكتبه يتم <strong>تخزينه محليًا داخل جهازك فقط</strong> عبر المتصفح (Local Storage)، ويمكنك مسح بياناتك في أي وقت.</p>
+                    </div>
+
+                    <div class="privacy-section">
+                        <h3 class="privacy-section-title">الاستخدام المحلي للبيانات</h3>
+                        <p>جميع البيانات التي تدخلها في أدوات الموقع:</p>
+                        <ul class="privacy-list">
+                            <li>تبقى على جهازك فقط.</li>
+                            <li>لا يتم إرسالها للخادم أو لأي طرف ثالث.</li>
+                            <li>يمكن حذفها عند مسح بيانات المتصفح أو باستخدام خيار الحذف داخل الأدوات.</li>
+                        </ul>
+                    </div>
+
+                    <div class="privacy-section">
+                        <h3 class="privacy-section-title">ملفات تعريف الارتباط (Cookies)</h3>
+                        <p>قد يستخدم الموقع ملفات تعريف ارتباط بسيطة لتحسين التجربة العامة، ولكن:</p>
+                        <ul class="privacy-list">
+                            <li>لا تتعقب المستخدم.</li>
+                            <li>لا تتضمن أي معلومات شخصية.</li>
+                        </ul>
+                    </div>
+
+                    <div class="privacy-section">
+                        <h3 class="privacy-section-title">خدمات خارجية</h3>
+                        <p>لا يستخدم الموقع:</p>
+                        <ul class="privacy-list">
+                            <li>أي أدوات تحليل (مثل Google Analytics)</li>
+                            <li>أي إعلانات</li>
+                            <li>أي أدوات تتبع خارجية</li>
+                        </ul>
+                    </div>
+
+                    <div class="privacy-section">
+                        <h3 class="privacy-section-title">أمان البيانات</h3>
+                        <p>بما أن بياناتك لا تغادر جهازك، فأمانها يعتمد على جهازك وإعداداته. نحن لا نملك القدرة على الوصول إليها أو التحكم بها.</p>
+                    </div>
+
+                    <div class="privacy-section">
+                        <h3 class="privacy-section-title">حقوقك</h3>
+                        <p>نظرًا لعدم جمع أي بيانات:</p>
+                        <ul class="privacy-list">
+                            <li>لا حاجة لطلب حذف أو تعديل بيانات على خوادمنا.</li>
+                            <li>يمكنك التحكم الكامل ببياناتك عبر المتصفح فقط.</li>
+                        </ul>
+                    </div>
+
+                    <div class="privacy-section">
+                        <h3 class="privacy-section-title">التغييرات على سياسة الخصوصية</h3>
+                        <p>قد نقوم بتحديث هذه السياسة عند الحاجة، وسيتم نشر التحديثات هنا.</p>
+                    </div>
+
+                    <div class="privacy-section">
+                        <h3 class="privacy-section-title">اتصل بنا</h3>
+                        <p>إذا كان لديك أي سؤال حول سياسة الخصوصية، يمكنك التواصل معنا عبر:</p>
+                        <p class="privacy-contact">
+                            ✉️ <a href="mailto:aboodprogramming@gmail.com" class="privacy-email">aboodprogramming@gmail.com</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="logo-icon">⚡</span>
+                        <span class="logo-text">ProFlow</span>
+                    </div>
+                    <p class="footer-description">
+                        أدوات إنتاجية ذكية تعمل مباشرة في متصفحك. 
+                        بدون تسجيل دخول، بدون تخزين سحابي.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">الأدوات</h3>
+                    <ul class="footer-links">
+                        <li><a href="#todo" data-page="todo" class="footer-link">قائمة المهام</a></li>
+                        <li><a href="#timer" data-page="timer" class="footer-link">مؤقت بومودورو</a></li>
+                        <li><a href="#notes" data-page="notes" class="footer-link">دفتر الملاحظات</a></li>
+                        <li><a href="#habits" data-page="habits" class="footer-link">متتبع العادات</a></li>
+                        <li><a href="#converter" data-page="converter" class="footer-link">محول الوحدات</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">المميزات</h3>
+                    <ul class="footer-links">
+                        <li>سهل الاستخدام</li>
+                        <li>حفظ تلقائي محلي</li>
+                        <li>وضع ليلي/نهاري</li>
+                        <li>تصميم متجاوب</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">
+                    © 2025 ProFlow. جميع الحقوق محفوظة.
+                </p>
+                <div class="footer-links-bottom">
+                    <a href="#privacy" data-page="privacy" class="footer-link-bottom">سياسة الخصوصية</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script src="todo.js"></script>
+    <script src="timer.js"></script>
+    <script src="notes.js"></script>
+    <script src="habits.js"></script>
+    <script src="converter.js"></script>
+</body>
+</html>
+
