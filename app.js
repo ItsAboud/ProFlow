@@ -42,6 +42,12 @@ function showPage(pageId) {
         }
     });
     
+    // Close sidebar automatically when navigating
+    const sidebar = document.getElementById('sidebar');
+    if (sidebar && !sidebar.classList.contains('collapsed') && window.toggleSidebar) {
+        window.toggleSidebar();
+    }
+    
     // Update URL hash
     window.location.hash = pageId;
 }
@@ -91,21 +97,108 @@ window.addEventListener('hashchange', () => {
     }
 });
 
-// Mobile menu toggle
-const mobileMenuToggle = document.getElementById('mobileMenuToggle');
-const navLinks = document.querySelector('.nav-links');
-
-if (mobileMenuToggle && navLinks) {
-    mobileMenuToggle.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-    });
-
-    // Close mobile menu when clicking a link
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
+// Sidebar toggle - Initialize after DOM is ready
+function initializeSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const menuToggleBtn = document.getElementById('menuToggleBtn');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    
+    if (!sidebar) {
+        console.warn('Sidebar not found');
+        return;
+    }
+    
+    // Load sidebar state from localStorage (default: open on desktop, closed on mobile)
+    const sidebarState = localStorage.getItem('sidebarCollapsed');
+    const isMobile = window.innerWidth <= 768;
+    
+    if (isMobile) {
+        // On mobile, start collapsed
+        sidebar.classList.add('collapsed');
+    } else {
+        // On desktop, use saved state or default to open
+        if (sidebarState === 'true') {
+            sidebar.classList.add('collapsed');
+        } else {
+            sidebar.classList.remove('collapsed');
+        }
+    }
+    
+    // Toggle sidebar function
+    function toggleSidebar() {
+        const wasCollapsed = sidebar.classList.contains('collapsed');
+        sidebar.classList.toggle('collapsed');
+        const isCollapsed = sidebar.classList.contains('collapsed');
+        localStorage.setItem('sidebarCollapsed', isCollapsed.toString());
+        
+        // Toggle overlay on mobile
+        if (sidebarOverlay) {
+            const currentIsMobile = window.innerWidth <= 768;
+            if (currentIsMobile) {
+                if (isCollapsed) {
+                    sidebarOverlay.classList.remove('active');
+                } else {
+                    sidebarOverlay.classList.add('active');
+                }
+            } else {
+                sidebarOverlay.classList.remove('active');
+            }
+        }
+    }
+    
+    // Make toggleSidebar globally available
+    window.toggleSidebar = toggleSidebar;
+    
+    // Sidebar toggle button
+    if (sidebarToggle) {
+        sidebarToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleSidebar();
         });
+    }
+    
+    // Mobile menu toggle button
+    if (menuToggleBtn) {
+        menuToggleBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleSidebar();
+        });
+    }
+    
+    // Close sidebar when clicking overlay
+    if (sidebarOverlay) {
+        sidebarOverlay.addEventListener('click', () => {
+            if (!sidebar.classList.contains('collapsed')) {
+                toggleSidebar();
+            }
+        });
+    }
+    
+    // Close sidebar automatically when clicking a link (handled in showPage function)
+    
+    // Handle window resize
+    window.addEventListener('resize', () => {
+        const currentIsMobile = window.innerWidth <= 768;
+        if (currentIsMobile) {
+            if (!sidebar.classList.contains('collapsed') && sidebarOverlay) {
+                sidebarOverlay.classList.add('active');
+            }
+        } else {
+            if (sidebarOverlay) {
+                sidebarOverlay.classList.remove('active');
+            }
+        }
     });
+}
+
+// Initialize sidebar when DOM is ready
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeSidebar);
+} else {
+    initializeSidebar();
 }
 
 // Initialize page on load

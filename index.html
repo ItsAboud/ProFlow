@@ -10,31 +10,51 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- Navigation Bar -->
-    <nav class="navbar">
-        <div class="nav-container">
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
             <div class="logo">
                 <span class="logo-icon">⚡</span>
                 <span class="logo-text">ProFlow</span>
             </div>
-            <ul class="nav-links">
-                <li><a href="#home" data-page="home" class="nav-link active">الرئيسية</a></li>
-                <li><a href="#todo" data-page="todo" class="nav-link">المهام</a></li>
-                <li><a href="#timer" data-page="timer" class="nav-link">المؤقت</a></li>
-                <li><a href="#notes" data-page="notes" class="nav-link">الملاحظات</a></li>
-                <li><a href="#habits" data-page="habits" class="nav-link">العادات</a></li>
-                <li><a href="#converter" data-page="converter" class="nav-link">المحول</a></li>
-            </ul>
-            <div class="nav-actions">
-                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-                    <span class="theme-icon">🌙</span>
-                </button>
-                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
-                    <span class="menu-icon">☰</span>
-                </button>
-            </div>
+            <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                <span class="toggle-icon">←</span>
+            </button>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home" data-page="home" class="nav-link active">الرئيسية</a></li>
+            <li><a href="#todo" data-page="todo" class="nav-link">المهام</a></li>
+            <li><a href="#timer" data-page="timer" class="nav-link">المؤقت</a></li>
+            <li><a href="#countdown" data-page="countdown" class="nav-link">العد التنازلي</a></li>
+            <li><a href="#notes" data-page="notes" class="nav-link">الملاحظات</a></li>
+            <li><a href="#habits" data-page="habits" class="nav-link">العادات</a></li>
+            <li><a href="#goals" data-page="goals" class="nav-link">الأهداف</a></li>
+            <li><a href="#calendar" data-page="calendar" class="nav-link">التقويم</a></li>
+            <li><a href="#reminders" data-page="reminders" class="nav-link">التذكيرات</a></li>
+            <li><a href="#statistics" data-page="statistics" class="nav-link">الإحصائيات</a></li>
+            <li><a href="#password" data-page="password" class="nav-link">كلمة المرور</a></li>
+            <li><a href="#converter" data-page="converter" class="nav-link">المحول</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <span class="theme-icon">🌙</span>
+            </button>
         </div>
     </nav>
+    
+    <!-- Overlay for mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    
+    <!-- Top bar for mobile -->
+    <div class="top-bar">
+        <button class="menu-toggle-btn" id="menuToggleBtn" aria-label="Toggle menu">
+            <span class="menu-icon">☰</span>
+        </button>
+        <div class="top-bar-logo">
+            <span class="logo-icon">⚡</span>
+            <span class="logo-text">ProFlow</span>
+        </div>
+    </div>
 
     <!-- Main Content -->
     <main class="main-content">
@@ -57,11 +77,17 @@
                 </div>
                 <div class="hero-visual">
                     <div class="tool-cards">
-                        <div class="tool-card-preview">✓ To-Do List</div>
-                        <div class="tool-card-preview">⏱️ Timer</div>
-                        <div class="tool-card-preview">📝 Notes</div>
-                        <div class="tool-card-preview">📊 Habits</div>
-                        <div class="tool-card-preview">🔄 Converter</div>
+                        <div class="tool-card-preview">✓ المهام</div>
+                        <div class="tool-card-preview">⏱️ المؤقت</div>
+                        <div class="tool-card-preview">⏳ العد التنازلي</div>
+                        <div class="tool-card-preview">📝 الملاحظات</div>
+                        <div class="tool-card-preview">📊 العادات</div>
+                        <div class="tool-card-preview">🎯 الأهداف</div>
+                        <div class="tool-card-preview">📅 التقويم</div>
+                        <div class="tool-card-preview">🔔 التذكيرات</div>
+                        <div class="tool-card-preview">📈 الإحصائيات</div>
+                        <div class="tool-card-preview">🔐 كلمة المرور</div>
+                        <div class="tool-card-preview">🔄 المحول</div>
                     </div>
                 </div>
             </div>
@@ -75,13 +101,32 @@
             </div>
             <div class="todo-container">
                 <div class="todo-input-section">
-                    <input type="text" id="todoInput" class="todo-input" placeholder="أضف مهمة جديدة..." />
-                    <button class="add-todo-btn" id="addTodoBtn">إضافة</button>
+                    <input type="text" id="todoInput" class="todo-input" placeholder="أضف مهمة جديدة..." onkeypress="if(event.key==='Enter') handleAddTodo()" />
+                    <input type="date" id="todoDueDate" class="todo-input" placeholder="تاريخ الاستحقاق" />
+                    <select id="todoPriority" class="todo-select">
+                        <option value="low">أولوية منخفضة</option>
+                        <option value="medium" selected>أولوية متوسطة</option>
+                        <option value="high">أولوية عالية</option>
+                    </select>
+                    <input type="text" id="todoCategory" class="todo-input" placeholder="الفئة (اختياري)" />
+                    <button class="add-todo-btn" id="addTodoBtn" onclick="handleAddTodo()">إضافة</button>
+                </div>
+                <div class="todo-search-section">
+                    <input type="text" id="todoSearch" class="todo-search" placeholder="بحث في المهام..." />
                 </div>
                 <div class="todo-filters">
                     <button class="filter-btn active" data-filter="all">الكل</button>
                     <button class="filter-btn" data-filter="active">نشط</button>
                     <button class="filter-btn" data-filter="completed">مكتمل</button>
+                    <select id="todoCategoryFilter" class="todo-filter-select">
+                        <option value="">جميع الفئات</option>
+                    </select>
+                    <select id="todoPriorityFilter" class="todo-filter-select">
+                        <option value="">جميع الأولويات</option>
+                        <option value="high">عالي</option>
+                        <option value="medium">متوسط</option>
+                        <option value="low">منخفض</option>
+                    </select>
                 </div>
                 <div class="todo-list" id="todoList">
                     <!-- Todos will be inserted here -->
@@ -178,6 +223,183 @@
                         <input type="number" id="converterResult" class="converter-input" readonly />
                         <select id="converterTo" class="converter-select"></select>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Countdown Timer Page -->
+        <section id="countdown" class="page">
+            <div class="page-header">
+                <h2 class="page-title">مؤقت العد التنازلي</h2>
+                <p class="page-subtitle">عد تنازلي للأحداث المهمة</p>
+            </div>
+            <div class="countdown-container">
+                <div class="countdown-input-section">
+                    <input type="text" id="countdownName" class="countdown-input" placeholder="اسم الحدث..." />
+                    <input type="datetime-local" id="countdownDate" class="countdown-input" />
+                    <button class="add-countdown-btn" id="addCountdownBtn">إضافة</button>
+                </div>
+                <div class="countdown-list" id="countdownList">
+                    <!-- Countdowns will be inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Goals Page -->
+        <section id="goals" class="page">
+            <div class="page-header">
+                <h2 class="page-title">الأهداف</h2>
+                <p class="page-subtitle">تتبع أهدافك طويلة المدى</p>
+            </div>
+            <div class="goals-container">
+                <div class="goal-input-section">
+                    <input type="text" id="goalName" class="goal-input" placeholder="اسم الهدف..." />
+                    <textarea id="goalDescription" class="goal-textarea" placeholder="وصف الهدف..."></textarea>
+                    <input type="number" id="goalTarget" class="goal-input" placeholder="الهدف (رقم)" min="1" />
+                    <input type="number" id="goalCurrent" class="goal-input" placeholder="القيمة الحالية" min="0" value="0" />
+                    <button class="add-goal-btn" id="addGoalBtn">إضافة هدف</button>
+                </div>
+                <div class="goals-list" id="goalsList">
+                    <!-- Goals will be inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Calendar Page -->
+        <section id="calendar" class="page">
+            <div class="page-header">
+                <h2 class="page-title">التقويم</h2>
+                <p class="page-subtitle">عرض مهامك وعاداتك في التقويم</p>
+            </div>
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <button class="calendar-nav-btn" id="prevMonth">←</button>
+                    <h3 class="calendar-month-year" id="calendarMonthYear"></h3>
+                    <button class="calendar-nav-btn" id="nextMonth">→</button>
+                </div>
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Calendar will be inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Reminders Page -->
+        <section id="reminders" class="page">
+            <div class="page-header">
+                <h2 class="page-title">التذكيرات</h2>
+                <p class="page-subtitle">تذكيرات للمهام المهمة</p>
+            </div>
+            <div class="reminders-container">
+                <div class="reminder-input-section">
+                    <input type="text" id="reminderTitle" class="reminder-input" placeholder="عنوان التذكير..." />
+                    <textarea id="reminderDescription" class="reminder-textarea" placeholder="وصف التذكير..."></textarea>
+                    <input type="datetime-local" id="reminderDate" class="reminder-input" />
+                    <label class="reminder-checkbox-label">
+                        <input type="checkbox" id="reminderRepeat" />
+                        <span>تكرار يومي</span>
+                    </label>
+                    <button class="add-reminder-btn" id="addReminderBtn">إضافة تذكير</button>
+                </div>
+                <div class="reminders-list" id="remindersList">
+                    <!-- Reminders will be inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Dashboard Page -->
+        <section id="statistics" class="page">
+            <div class="page-header">
+                <h2 class="page-title">لوحة الإحصائيات</h2>
+                <p class="page-subtitle">نظرة شاملة على إنتاجيتك</p>
+            </div>
+            <div class="statistics-container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 class="stat-title">المهام</h3>
+                        <div class="stat-value" id="statTodosTotal">0</div>
+                        <div class="stat-label">إجمالي المهام</div>
+                        <div class="stat-value" id="statTodosCompleted">0</div>
+                        <div class="stat-label">مكتملة</div>
+                        <div class="stat-value" id="statTodosActive">0</div>
+                        <div class="stat-label">نشطة</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3 class="stat-title">العادات</h3>
+                        <div class="stat-value" id="statHabitsTotal">0</div>
+                        <div class="stat-label">إجمالي العادات</div>
+                        <div class="stat-value" id="statHabitsAvg">0%</div>
+                        <div class="stat-label">متوسط الإنجاز</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3 class="stat-title">الأهداف</h3>
+                        <div class="stat-value" id="statGoalsTotal">0</div>
+                        <div class="stat-label">إجمالي الأهداف</div>
+                        <div class="stat-value" id="statGoalsCompleted">0</div>
+                        <div class="stat-label">محققة</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3 class="stat-title">المؤقت</h3>
+                        <div class="stat-value" id="statTimerSessions">0</div>
+                        <div class="stat-label">جلسات مكتملة</div>
+                        <div class="stat-value" id="statTimerMinutes">0</div>
+                        <div class="stat-label">دقائق إجمالية</div>
+                    </div>
+                </div>
+                <div class="stats-charts">
+                    <div class="chart-card">
+                        <h3 class="chart-title">إنجاز المهام هذا الأسبوع</h3>
+                        <div class="chart-container" id="todosChart"></div>
+                    </div>
+                    <div class="chart-card">
+                        <h3 class="chart-title">إنجاز العادات هذا الشهر</h3>
+                        <div class="chart-container" id="habitsChart"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Password Generator Page -->
+        <section id="password" class="page">
+            <div class="page-header">
+                <h2 class="page-title">مولد كلمات المرور</h2>
+                <p class="page-subtitle">أنشئ كلمات مرور قوية وآمنة</p>
+            </div>
+            <div class="password-container">
+                <div class="password-output-section">
+                    <input type="text" id="passwordOutput" class="password-output" readonly />
+                    <button class="copy-password-btn" id="copyPasswordBtn">نسخ</button>
+                </div>
+                <div class="password-options">
+                    <div class="password-option">
+                        <label>طول كلمة المرور</label>
+                        <input type="range" id="passwordLength" min="8" max="32" value="16" />
+                        <span id="passwordLengthValue">16</span>
+                    </div>
+                    <div class="password-option">
+                        <label>
+                            <input type="checkbox" id="passwordUppercase" checked />
+                            <span>أحرف كبيرة (A-Z)</span>
+                        </label>
+                    </div>
+                    <div class="password-option">
+                        <label>
+                            <input type="checkbox" id="passwordLowercase" checked />
+                            <span>أحرف صغيرة (a-z)</span>
+                        </label>
+                    </div>
+                    <div class="password-option">
+                        <label>
+                            <input type="checkbox" id="passwordNumbers" checked />
+                            <span>أرقام (0-9)</span>
+                        </label>
+                    </div>
+                    <div class="password-option">
+                        <label>
+                            <input type="checkbox" id="passwordSymbols" checked />
+                            <span>رموز (!@#$%...)</span>
+                        </label>
+                    </div>
+                    <button class="generate-password-btn" id="generatePasswordBtn">توليد كلمة مرور</button>
                 </div>
             </div>
         </section>
@@ -284,8 +506,14 @@
                     <ul class="footer-links">
                         <li><a href="#todo" data-page="todo" class="footer-link">قائمة المهام</a></li>
                         <li><a href="#timer" data-page="timer" class="footer-link">مؤقت بومودورو</a></li>
+                        <li><a href="#countdown" data-page="countdown" class="footer-link">العد التنازلي</a></li>
                         <li><a href="#notes" data-page="notes" class="footer-link">دفتر الملاحظات</a></li>
                         <li><a href="#habits" data-page="habits" class="footer-link">متتبع العادات</a></li>
+                        <li><a href="#goals" data-page="goals" class="footer-link">الأهداف</a></li>
+                        <li><a href="#calendar" data-page="calendar" class="footer-link">التقويم</a></li>
+                        <li><a href="#reminders" data-page="reminders" class="footer-link">التذكيرات</a></li>
+                        <li><a href="#statistics" data-page="statistics" class="footer-link">الإحصائيات</a></li>
+                        <li><a href="#password" data-page="password" class="footer-link">مولد كلمة المرور</a></li>
                         <li><a href="#converter" data-page="converter" class="footer-link">محول الوحدات</a></li>
                     </ul>
                 </div>
@@ -313,8 +541,14 @@
     <script src="app.js"></script>
     <script src="todo.js"></script>
     <script src="timer.js"></script>
+    <script src="countdown.js"></script>
     <script src="notes.js"></script>
     <script src="habits.js"></script>
+    <script src="goals.js"></script>
+    <script src="calendar.js"></script>
+    <script src="reminders.js"></script>
+    <script src="statistics.js"></script>
+    <script src="password.js"></script>
     <script src="converter.js"></script>
 </body>
 </html>

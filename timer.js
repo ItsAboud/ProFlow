@@ -105,6 +105,12 @@ function timerComplete() {
     
     // Switch to break or work
     if (!isBreak) {
+        // Save statistics
+        const sessions = parseInt(localStorage.getItem('timerSessions') || '0') + 1;
+        const minutes = parseInt(localStorage.getItem('timerMinutes') || '0') + Math.floor(totalSeconds / 60);
+        localStorage.setItem('timerSessions', sessions.toString());
+        localStorage.setItem('timerMinutes', minutes.toString());
+        
         // Switch to break (5 minutes)
         isBreak = true;
         totalSeconds = 5 * 60;
