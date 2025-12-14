@@ -19,9 +19,10 @@ function loadCalendarData() {
     renderCalendar();
 }
 
-// Get month name in Arabic
+// Get month name in Arabic (Gregorian calendar)
 function getMonthName(date) {
-    return date.toLocaleDateString('ar-SA', { month: 'long', year: 'numeric' });
+    const months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+    return `${months[date.getMonth()]} ${date.getFullYear()}`;
 }
 
 // Get days in month
@@ -33,8 +34,9 @@ function getDaysInMonth(date) {
     const daysInMonth = lastDay.getDate();
     const firstDayOfWeek = firstDay.getDay();
     
-    // Adjust for RTL (Arabic week starts on Saturday)
-    const adjustedFirstDay = (firstDayOfWeek + 1) % 7;
+    // Gregorian calendar: week starts on Sunday (0 = Sunday, 6 = Saturday)
+    // For RTL display, we'll show Sunday first but adjust for Arabic layout
+    const adjustedFirstDay = firstDayOfWeek;
     
     const days = [];
     
@@ -78,6 +80,12 @@ function getHabitsForDate(dateStr) {
     return calendarHabits.filter(habit => habit.days[dateStr]);
 }
 
+// Get day name in Arabic
+function getDayName(date) {
+    const dayNames = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+    return dayNames[date.getDay()];
+}
+
 // Render calendar
 function renderCalendar() {
     const calendarGrid = document.getElementById('calendarGrid');
@@ -107,12 +115,16 @@ function renderCalendar() {
             const habitsForDay = getHabitsForDate(day.dateStr);
             const isToday = day.dateStr === today;
             
+            const dayName = getDayName(day.date);
             html += `
                 <div class="calendar-day ${isToday ? 'today' : ''}">
-                    <div class="calendar-day-number">${day.day}</div>
-                    <div class="calendar-day-events">
-                        ${todosForDay.length > 0 ? `<span class="calendar-event calendar-todo">${todosForDay.length} 📋</span>` : ''}
-                        ${habitsForDay.length > 0 ? `<span class="calendar-event calendar-habit">${habitsForDay.length} ✓</span>` : ''}
+                    <div class="calendar-day-name">${dayName}</div>
+                    <div class="calendar-day-content">
+                        <div class="calendar-day-number">${day.day}</div>
+                        <div class="calendar-day-events">
+                            ${todosForDay.length > 0 ? `<span class="calendar-event calendar-todo">${todosForDay.length} 📋</span>` : ''}
+                            ${habitsForDay.length > 0 ? `<span class="calendar-event calendar-habit">${habitsForDay.length} ✓</span>` : ''}
+                        </div>
                     </div>
                 </div>
             `;
